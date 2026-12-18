@@ -9,3 +9,11 @@ select = ["E", "F", "I", "UP", "B"]
 pythonpath = ["."]
 testpaths = ["tests"]
 markers = ["network: hits the live Zendesk API (skip offline with -m 'not network')"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+
+[tool.pyrefly]
+python-interpreter-path = ".venv/bin/python"
+search-path = ["."]
