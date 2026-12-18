@@ -40,12 +40,12 @@ def _clean(html: str) -> BeautifulSoup:
         tag.decompose()
     # Embedded videos would vanish in Markdown; keep them as plain links.
     for tag in soup.find_all(_EMBED_TAGS):
-        src = tag.get("src", "")
+        src = str(tag.get("src") or "")
         if not src:
             tag.decompose()
             continue
         link = soup.new_tag("a", href="https:" + src if src.startswith("//") else src)
-        link.string = tag.get("title") or "Video"
+        link.string = str(tag.get("title") or "Video")
         tag.replace_with(link)
     return soup
 
