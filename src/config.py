@@ -19,6 +19,7 @@ STORE_LIST_PAGE_SIZE = 20
 STORE_POLL_INTERVAL_S = 2.0
 STORE_UPLOAD_TIMEOUT_S = 180.0
 GEMINI_MAX_ATTEMPTS = 5
+DEFAULT_UPLOAD_WORKERS = 4
 
 
 @dataclass(frozen=True)
@@ -30,6 +31,16 @@ class Settings:
     gemini_model: str = DEFAULT_GEMINI_MODEL
     file_search_store_name: str = ""
     file_search_store_display_name: str = DEFAULT_STORE_DISPLAY_NAME
+    upload_workers: int = DEFAULT_UPLOAD_WORKERS
+
+
+def _parse_workers(raw: str | None) -> int:
+    if not raw:
+        return DEFAULT_UPLOAD_WORKERS
+    workers = int(raw)
+    if workers < 1:
+        raise ValueError("UPLOAD_WORKERS must be >= 1")
+    return workers
 
 
 def load_settings(require_gemini: bool = False) -> Settings:
@@ -48,4 +59,5 @@ def load_settings(require_gemini: bool = False) -> Settings:
         file_search_store_display_name=(
             os.getenv("FILE_SEARCH_STORE_DISPLAY_NAME") or DEFAULT_STORE_DISPLAY_NAME
         ),
+        upload_workers=_parse_workers(os.getenv("UPLOAD_WORKERS")),
     )
