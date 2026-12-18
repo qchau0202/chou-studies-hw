@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 ZENDESK_PAGE_SIZE = 100
 HTTP_TIMEOUT_S = 30
 HTTP_MAX_ATTEMPTS = 4
+SLUG_MAX_LEN = 60
 
 
 @dataclass(frozen=True)
